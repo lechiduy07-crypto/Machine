@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Chọn Thiết bị Kiểm tra - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-cogs me-2"></i>
+                    Chọn Thiết bị Cần Kiểm tra Bảo dưỡng
+                </h4>
+            </div>
+            <div class="card-body">
+                {% if equipments %}
+                    <div class="row">
+                        {% for equipment in equipments %}
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="fas fa-wrench me-2 text-primary"></i>
+                                            {{ equipment.name }}
+                                        </h5>
+                                        <p class="card-text">
+                                            <small class="text-muted">
+                                                <strong>Mã thiết bị:</strong> {{ equipment.code }}<br>
+                                                {% if equipment.location %}
+                                                    <strong>Vị trí:</strong> {{ equipment.location }}<br>
+                                                {% endif %}
+                                                {% if equipment.description %}
+                                                    <strong>Mô tả:</strong> {{ equipment.description }}
+                                                {% endif %}
+                                            </small>
+                                        </p>
+                                        <a href="{{ url_for('inspection_form', equipment_id=equipment.id) }}" 
+                                           class="btn btn-primary w-100">
+                                            <i class="fas fa-clipboard-check me-2"></i>
+                                            Bắt đầu kiểm tra
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                        <h5>Chưa có thiết bị nào trong hệ thống</h5>
+                        <p class="text-muted">Vui lòng liên hệ quản trị viên để thêm thiết bị cần kiểm tra.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Hướng dẫn sử dụng
+                </h5>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li><strong>Chọn thiết bị:</strong> Click vào nút "Bắt đầu kiểm tra" của thiết bị cần kiểm tra</li>
+                    <li><strong>Thực hiện kiểm tra:</strong> Điền đầy đủ thông tin cho từng hạng mục kiểm tra</li>
+                    <li><strong>Đánh giá:</strong> Chọn OK hoặc NG cho mỗi tiêu chí</li>
+                    <li><strong>Hoàn tất:</strong> Nhấn "Lưu kết quả" để hoàn thành kiểm tra</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
