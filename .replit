@@ -5,6 +5,7 @@ integrations = ["python_database:1.0.0"]
 
 [nix]
 channel = "stable-25_05"
+packages = ["unixODBC"]
 
 [workflows]
 runButton = "Project"
@@ -33,7 +34,3 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[[ports]]
-localPort = 41245
-externalPort = 3000

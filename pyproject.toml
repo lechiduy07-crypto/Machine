@@ -8,5 +8,8 @@ dependencies = [
     "flask-sqlalchemy>=3.1.1",
     "flask-wtf>=1.2.2",
     "psycopg2-binary>=2.9.10",
+    "pymssql>=2.3.7",
+    "pyodbc>=5.2.0",
     "python-dotenv>=1.1.1",
+    "sqlalchemy>=2.0.43",
 ]

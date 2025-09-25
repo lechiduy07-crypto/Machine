@@ -7,8 +7,8 @@ from database import db
 app = Flask(__name__)
 # setup a secret key, required by sessions
 app.secret_key = os.environ.get("SESSION_SECRET") or "a secret key"
-# configure the database, relative to the app instance folder
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
+# configure the database for SQL Server
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL") or "mssql+pyodbc://localhost/maintenance_db?driver=ODBC+Driver+17+for+SQL+Server"
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_recycle": 300,
     "pool_pre_ping": True,
@@ -26,8 +26,18 @@ with app.app_context():
 @app.route('/')
 def index():
     """Trang chủ - Chọn máy móc thiết bị"""
+    search_code = request.args.get('search_code', '').strip()
+    
+    if search_code:
+        # Tìm kiếm theo mã thiết bị
+        equipment = models.Equipment.query.filter(models.Equipment.code.ilike(f'%{search_code}%')).first()
+        if equipment:
+            return redirect(url_for('inspection_form', equipment_id=equipment.id))
+        else:
+            flash(f'Không tìm thấy thiết bị có mã: {search_code}', 'error')
+    
     equipments = models.Equipment.query.all()
-    return render_template('index.html', equipments=equipments)
+    return render_template('index.html', equipments=equipments, search_code=search_code)
 
 
 @app.route('/inspection/<int:equipment_id>')
