@@ -19,15 +19,19 @@
                             <th>Ngày kiểm tra</th>
                             <th>Thiết bị</th>
                             <th>Người kiểm tra</th>
-                            <th>Số tiêu chí OK</th>
-                            <th>Số tiêu chí NG</th>
-                            <th>Tình trạng tổng thể</th>
+                            <th>OK trước</th>
+                            <th>NG trước</th>  
+                            <th>OK sau</th>
+                            <th>NG sau</th>
+                            <th>Tình trạng</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for record in records %}
-                            {% set ok_count = record.results | selectattr('evaluation_result', 'equalto', true) | list | length %}
-                            {% set ng_count = record.results | selectattr('evaluation_result', 'equalto', false) | list | length %}
+                            {% set ok_before_count = record.results | selectattr('evaluation_before', 'equalto', true) | list | length %}
+                            {% set ng_before_count = record.results | selectattr('evaluation_before', 'equalto', false) | list | length %}
+                            {% set ok_after_count = record.results | selectattr('evaluation_after', 'equalto', true) | list | length %}
+                            {% set ng_after_count = record.results | selectattr('evaluation_after', 'equalto', false) | list | length %}
                             <tr>
                                 <td>
                                     <i class="fas fa-calendar me-2"></i>
@@ -46,25 +50,37 @@
                                 <td>
                                     <span class="badge bg-success">
                                         <i class="fas fa-check me-1"></i>
-                                        {{ ok_count }}
+                                        {{ ok_before_count }}
                                     </span>
                                 </td>
                                 <td>
                                     <span class="badge bg-danger">
                                         <i class="fas fa-times me-1"></i>
-                                        {{ ng_count }}
+                                        {{ ng_before_count }}
                                     </span>
                                 </td>
                                 <td>
-                                    {% if ng_count == 0 %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check me-1"></i>
+                                        {{ ok_after_count }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-times me-1"></i>
+                                        {{ ng_after_count }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if ng_after_count == 0 %}
                                         <span class="badge bg-success fs-6">
                                             <i class="fas fa-check-circle me-1"></i>
-                                            Đạt yêu cầu
+                                            Hoàn thành
                                         </span>
                                     {% else %}
                                         <span class="badge bg-warning fs-6">
                                             <i class="fas fa-exclamation-triangle me-1"></i>
-                                            Cần khắc phục
+                                            Cần cải thiện
                                         </span>
                                     {% endif %}
                                 </td>

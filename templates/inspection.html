@@ -39,107 +39,139 @@
         </div>
     </div>
 
-    {% for category_id, data in inspection_data.items() %}
-        <div class="card mb-4">
-            <div class="card-header bg-info text-white">
-                <h5 class="mb-0">
-                    <i class="fas fa-list-check me-2"></i>
-                    {{ data.category.name }}
-                </h5>
-                {% if data.category.description %}
-                    <small>{{ data.category.description }}</small>
-                {% endif %}
-            </div>
-            <div class="card-body">
-                {% for criteria in data.criteria %}
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-list-check me-2"></i>
+                Danh sách kiểm tra
+            </h5>
+        </div>
+        <div class="card-body">
+            {% for criterion in criteria %}
                     <div class="evaluation-group">
                         <h6 class="text-primary">
                             <i class="fas fa-check-circle me-2"></i>
-                            {{ criteria.name }}
+                            {{ criterion.name }}
                         </h6>
                         
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <label class="form-label fw-bold">Tiêu chuẩn đánh giá:</label>
                                 <div class="bg-light p-3 rounded">
-                                    {{ criteria.evaluation_standard }}
+                                    {{ criterion.evaluation_standard }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-bold">Phương pháp đánh giá:</label>
                                 <div class="bg-light p-3 rounded">
-                                    {{ criteria.evaluation_method }}
+                                    {{ criterion.evaluation_method }}
                                 </div>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="actual_issue_{{ criteria.id }}" class="form-label fw-bold">
+                                <label for="actual_issue_{{ criterion.id }}" class="form-label fw-bold">
                                     <i class="fas fa-exclamation-triangle me-1"></i>
                                     Ghi chép thực tế vấn đề:
                                 </label>
-                                <textarea class="form-control" id="actual_issue_{{ criteria.id }}" 
-                                         name="actual_issue_{{ criteria.id }}" rows="3"></textarea>
+                                <textarea class="form-control" id="actual_issue_{{ criterion.id }}" 
+                                         name="actual_issue_{{ criterion.id }}" rows="3"></textarea>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="root_cause_{{ criteria.id }}" class="form-label fw-bold">
+                                <label for="root_cause_{{ criterion.id }}" class="form-label fw-bold">
                                     <i class="fas fa-search me-1"></i>
                                     Nguyên nhân:
                                 </label>
-                                <textarea class="form-control" id="root_cause_{{ criteria.id }}" 
-                                         name="root_cause_{{ criteria.id }}" rows="3"></textarea>
+                                <textarea class="form-control" id="root_cause_{{ criterion.id }}" 
+                                         name="root_cause_{{ criterion.id }}" rows="3"></textarea>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="countermeasure_{{ criteria.id }}" class="form-label fw-bold">
+                                <label for="countermeasure_{{ criterion.id }}" class="form-label fw-bold">
                                     <i class="fas fa-wrench me-1"></i>
                                     Đối sách:
                                 </label>
-                                <textarea class="form-control" id="countermeasure_{{ criteria.id }}" 
-                                         name="countermeasure_{{ criteria.id }}" rows="3"></textarea>
+                                <textarea class="form-control" id="countermeasure_{{ criterion.id }}" 
+                                         name="countermeasure_{{ criterion.id }}" rows="3"></textarea>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="responsible_person_{{ criteria.id }}" class="form-label fw-bold">
+                                <label for="responsible_person_{{ criterion.id }}" class="form-label fw-bold">
                                     <i class="fas fa-user me-1"></i>
                                     Bộ người thực hiện:
                                 </label>
-                                <input type="text" class="form-control" id="responsible_person_{{ criteria.id }}" 
-                                       name="responsible_person_{{ criteria.id }}">
+                                <input type="text" class="form-control" id="responsible_person_{{ criterion.id }}" 
+                                       name="responsible_person_{{ criterion.id }}">
                             </div>
                         </div>
 
-                        <div class="checkbox-group">
-                            <label class="form-label fw-bold me-3">
-                                <i class="fas fa-clipboard-check me-1"></i>
-                                Đánh giá:
-                            </label>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" 
-                                       name="evaluation_{{ criteria.id }}" 
-                                       id="ok_{{ criteria.id }}" value="ok" required>
-                                <label class="form-check-label text-success fw-bold" for="ok_{{ criteria.id }}">
-                                    <i class="fas fa-check me-1"></i>OK
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="countermeasure_deadline_{{ criterion.id }}" class="form-label fw-bold">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    Thời gian thực hiện đối sách:
                                 </label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" 
-                                       name="evaluation_{{ criteria.id }}" 
-                                       id="ng_{{ criteria.id }}" value="ng" required>
-                                <label class="form-check-label text-danger fw-bold" for="ng_{{ criteria.id }}">
-                                    <i class="fas fa-times me-1"></i>NG
-                                </label>
+                                <input type="date" class="form-control" id="countermeasure_deadline_{{ criterion.id }}" 
+                                       name="countermeasure_deadline_{{ criterion.id }}">
                             </div>
                         </div>
 
-                        <input type="hidden" name="criteria_{{ criteria.id }}" value="{{ criteria.id }}">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-clipboard-check me-1"></i>
+                                    Đánh giá trước khi thực hiện đối sách:
+                                </label>
+                                <div class="checkbox-group">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" 
+                                               name="evaluation_before_{{ criterion.id }}" 
+                                               id="before_ok_{{ criterion.id }}" value="ok" required>
+                                        <label class="form-check-label text-success fw-bold" for="before_ok_{{ criterion.id }}">
+                                            <i class="fas fa-check me-1"></i>OK
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" 
+                                               name="evaluation_before_{{ criterion.id }}" 
+                                               id="before_ng_{{ criterion.id }}" value="ng" required>
+                                        <label class="form-check-label text-danger fw-bold" for="before_ng_{{ criterion.id }}">
+                                            <i class="fas fa-times me-1"></i>NG
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-clipboard-check me-1"></i>
+                                    Đánh giá sau khi thực hiện đối sách:
+                                </label>
+                                <div class="checkbox-group">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" 
+                                               name="evaluation_after_{{ criterion.id }}" 
+                                               id="after_ok_{{ criterion.id }}" value="ok" required>
+                                        <label class="form-check-label text-success fw-bold" for="after_ok_{{ criterion.id }}">
+                                            <i class="fas fa-check me-1"></i>OK
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" 
+                                               name="evaluation_after_{{ criterion.id }}" 
+                                               id="after_ng_{{ criterion.id }}" value="ng" required>
+                                        <label class="form-check-label text-danger fw-bold" for="after_ng_{{ criterion.id }}">
+                                            <i class="fas fa-times me-1"></i>NG
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 {% endfor %}
-            </div>
         </div>
-    {% endfor %}
+    </div>
 
     <div class="row">
         <div class="col-12">

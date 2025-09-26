@@ -44,17 +44,9 @@ def index():
 def inspection_form(equipment_id):
     """Form kiểm tra bảo dưỡng cho thiết bị được chọn"""
     equipment = models.Equipment.query.get_or_404(equipment_id)
-    categories = models.InspectionCategory.query.order_by(models.InspectionCategory.order).all()
+    criteria = models.InspectionCriteria.query.order_by(models.InspectionCriteria.order).all()
     
-    inspection_data = {}
-    for category in categories:
-        criteria = models.InspectionCriteria.query.filter_by(category_id=category.id).order_by(models.InspectionCriteria.order).all()
-        inspection_data[category.id] = {
-            'category': category,
-            'criteria': criteria
-        }
-    
-    return render_template('inspection.html', equipment=equipment, inspection_data=inspection_data)
+    return render_template('inspection.html', equipment=equipment, criteria=criteria)
 
 
 @app.route('/submit_inspection', methods=['POST'])
@@ -85,8 +77,8 @@ def submit_inspection():
     db.session.add(inspection_record)
     db.session.flush()  # To get the ID
     
-    # Lưu từng tiêu chí đánh giá
-    criteria_ids = [key.split('_', 1)[1] for key in request.form.keys() if key.startswith('evaluation_')]
+    # Lưu từng tiêu chí đánh giá - lấy từ evaluation_before hoặc evaluation_after
+    criteria_ids = [key.split('_', 2)[2] for key in request.form.keys() if key.startswith('evaluation_before_')]
     
     for criteria_id in criteria_ids:
         try:
@@ -100,7 +92,10 @@ def submit_inspection():
         result.root_cause = request.form.get(f'root_cause_{criteria_id}', '')
         result.countermeasure = request.form.get(f'countermeasure_{criteria_id}', '')
         result.responsible_person = request.form.get(f'responsible_person_{criteria_id}', '')
-        result.evaluation_result = request.form.get(f'evaluation_{criteria_id}') == 'ok'
+        deadline_str = request.form.get(f'countermeasure_deadline_{criteria_id}')
+        result.countermeasure_deadline = datetime.strptime(deadline_str, '%Y-%m-%d').date() if deadline_str else None
+        result.evaluation_before = request.form.get(f'evaluation_before_{criteria_id}') == 'ok'
+        result.evaluation_after = request.form.get(f'evaluation_after_{criteria_id}') == 'ok'
         db.session.add(result)
     
     try:

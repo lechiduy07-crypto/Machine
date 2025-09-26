@@ -18,7 +18,7 @@ class Equipment(db.Model):
 
 
 class InspectionCategory(db.Model):
-    """Bảng hạng mục kiểm tra"""
+    """Bảng hạng mục kiểm tra - giữ lại để tương thích với dữ liệu cũ"""
     __tablename__ = 'inspection_category'
     
     id = db.Column(db.Integer, primary_key=True)
@@ -26,9 +26,6 @@ class InspectionCategory(db.Model):
     description = db.Column(db.Text)
     order = db.Column(db.Integer, default=0)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    
-    # Relationships
-    criteria = db.relationship('InspectionCriteria', backref='category', lazy=True)
 
 
 class InspectionCriteria(db.Model):
@@ -36,7 +33,6 @@ class InspectionCriteria(db.Model):
     __tablename__ = 'inspection_criteria'
     
     id = db.Column(db.Integer, primary_key=True)
-    category_id = db.Column(db.Integer, db.ForeignKey('inspection_category.id'), nullable=False)
     name = db.Column(db.String(200), nullable=False)
     evaluation_standard = db.Column(db.Text, nullable=False)
     evaluation_method = db.Column(db.Text, nullable=False)
@@ -73,5 +69,7 @@ class InspectionResult(db.Model):
     root_cause = db.Column(db.Text)    # Nguyên nhân
     countermeasure = db.Column(db.Text)  # Đối sách
     responsible_person = db.Column(db.String(100))  # Bộ người thực hiện
-    evaluation_result = db.Column(db.Boolean, nullable=False)  # True=OK, False=NG
+    countermeasure_deadline = db.Column(db.Date)  # Thời gian thực hiện đối sách
+    evaluation_before = db.Column(db.Boolean)  # Đánh giá trước khi thực hiện đối sách
+    evaluation_after = db.Column(db.Boolean)   # Đánh giá sau khi thực hiện đối sách
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
